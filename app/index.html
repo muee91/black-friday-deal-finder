@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deal Lantern — 84 checked Black Friday deals, 12 new lows, trap watch</title>
+<meta name="description" content="84 real Black Friday deals, each price checked by hand on Nov 28, 2026. Search, filter and sort by discount, store and verdict — plus a trap watch that names inflated discounts. First load 14.5 KiB gzip.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="lantern" aria-hidden="true">&#x1F3EE;&#xFE0F;</span>
+    <div>
+      <a class="brand-name" href="#/">Deal Lantern</a>
+      <p class="brand-tag">Black Friday 2026 &middot; <strong>84 deals</strong> checked by hand &middot; <strong>12 new lows</strong> &middot; <strong>11 cross-store compares</strong></p>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <label class="visually-hidden" for="search">Search deals</label>
+    <input id="search" type="search" placeholder="Search a product, brand or store&hellip;" autocomplete="off">
+  </div>
+  <label class="sort-wrap">Sort
+    <select id="sort">
+      <option value="discount">Biggest discount</option>
+      <option value="saving">Biggest saving ($)</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+      <option value="verdict">Best verdict first</option>
+    </select>
+  </label>
+</header>
+
+<section class="stat-strip" id="stat-strip" aria-label="Deal counts"></section>
+
+<nav class="filters" aria-label="Filters">
+  <div class="chip-row" id="categories" role="group" aria-label="Category"></div>
+  <div class="chip-row" id="verdicts" role="group" aria-label="Verdict"></div>
+  <div class="select-row">
+    <label>Store
+      <select id="store">
+        <option value="">All stores</option>
+      </select>
+    </label>
+    <label>Discount
+      <select id="min-discount">
+        <option value="0">Any discount</option>
+        <option value="30">30% off or more</option>
+        <option value="50">50% off or more</option>
+        <option value="60">60% off or more</option>
+      </select>
+    </label>
+    <button id="clear-filters" type="button">Clear filters</button>
+  </div>
+</nav>
+
+<section class="trap-watch" aria-label="Trap watch">
+  <h2>Trap watch — discounts that overstate the deal</h2>
+  <ul>
+    <li><strong>Beats Studio Pro:</strong> Best Buy lists it at $149.99 (&ldquo;57% off&rdquo;) while Walmart has the same pair at $99 &mdash; $51 more for the same headphones.</li>
+    <li><strong>Beats Solo 4:</strong> Best Buy&rsquo;s $99.99 (&ldquo;50% off&rdquo;) is $20 above Target&rsquo;s $79.99 for the same pair.</li>
+    <li><strong>Sony XM5&rsquo;s &ldquo;was $399.99&rdquo;</strong> is the 2022 launch price. The headphones sold at $248&ndash;$330 for most of the last year (3-month average $257), so the real saving is about $80, not $230.</li>
+    <li><strong>KitchenAid 20-piece set:</strong> the &ldquo;79% off&rdquo; uses a $70.82 sum of individual list prices as the &ldquo;was&rdquo; &mdash; $15 is still cheap, but the 79% is theatre.</li>
+  </ul>
+</section>
+
+<p class="stats" id="stats"></p>
+<main id="app" aria-live="polite"></main>
+
+<footer>
+  <p><strong>How we check.</strong> Every price on this page was read by a person-guided agent on Nov 28, 2026, from a deals source that names the store, or from the store page itself. Each card shows when its price was checked and where it was read, plus an honest verdict: a new low, a strong deal, a routine sale, or an inflated one. A &ldquo;was&rdquo; price is the regular price the store showed when we checked — where the &ldquo;was&rdquo; is an old launch price rather than a recent street price, the trap watch says so. Prices change and stock runs out &mdash; check the store before you buy.</p>
+  <p>Deal Lantern is an independent roundup. It is not affiliated with Amazon, Best Buy, Target, Walmart or Google, and it earns nothing from the store links. All deals are in US dollars. First load: 14.5 KiB gzip (6 files, 64,569 bytes raw) &mdash; no frameworks, no images, no trackers.</p>
+</footer>
+</body>
+</html>

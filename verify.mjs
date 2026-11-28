@@ -8,8 +8,21 @@ import { readFileSync, existsSync, statSync } from "node:fs";
 import { join, extname, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { deals as jsDeals } from "./app/data.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
+
+// 0. data/deals.json is strict JSON and matches the JS copy the site runs.
+const jsonRecord = JSON.parse(readFileSync(join(here, "data/deals.json"), "utf8"));
+if (!jsonRecord.checkedAt || !Array.isArray(jsonRecord.deals)) {
+  console.error("FAIL: data/deals.json must be {checkedAt, deals:[...]}");
+  process.exitCode = 1;
+}
+if (JSON.stringify(jsonRecord.deals) !== JSON.stringify(jsDeals)) {
+  console.error("FAIL: data/deals.json deals differ from app/data.js deals");
+  process.exitCode = 1;
+}
+console.log(`data/deals.json: strict JSON, ${jsonRecord.deals.length} deals, matches app/data.js`);
 const APP_DIR = resolve(here, "app");
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };
 const server = createServer((req, res) => {
@@ -43,11 +56,11 @@ const statText = () => page.locator("#stats").textContent();
 await page.goto(base + "#/", { waitUntil: "networkidle" });
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 10000 });
 
-// 1. All 84 deals render; stat strip has 6 stats.
-if ((await cardCount()) !== 84) fail(`expected 84 cards, got ${await cardCount()}`);
+// 1. All 100 deals render; stat strip has 6 stats.
+if ((await cardCount()) !== 100) fail(`expected 100 cards, got ${await cardCount()}`);
 if ((await page.locator(".stat").count()) !== 6) fail("stat strip should have 6 stats");
 const strip = await page.locator("#stat-strip").innerText();
-for (const want of ["84", "12", "11", "79%", "$16,815", "Nov 28"]) {
+for (const want of ["100", "12", "15", "82%", "$17,797", "Nov 28"]) {
   if (!strip.includes(want)) fail(`stat strip missing ${want}`);
 }
 
@@ -74,15 +87,15 @@ console.log(`price/discount/save consistent on ${checked} rendered cards`);
 await page.fill("#search", "sony");
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 5000 });
 const sony = await cardCount();
-if (sony < 5 || sony > 10) fail(`search "sony" gave ${sony} cards (expected 5-10)`);
+if (sony !== 4) fail(`search "sony" gave ${sony} cards (expected 4)`);
 console.log(`search "sony": ${sony} cards`);
 await page.fill("#search", "");
 
-// 4. Category chip TVs -> 19 deals.
+// 4. Category chip TVs -> 18 deals.
 await page.click('[data-category="TVs"]');
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 5000 });
-if ((await cardCount()) !== 19) fail(`TVs category gave ${await cardCount()} cards (expected 19)`);
-console.log("category TVs: 19 cards");
+if ((await cardCount()) !== 18) fail(`TVs category gave ${await cardCount()} cards (expected 18)`);
+console.log("category TVs: 18 cards");
 await page.click('[data-category=""]');
 
 // 5. Verdict chip Inflated -> 2 deals.
@@ -97,15 +110,15 @@ await page.selectOption("#min-discount", "50");
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 5000 });
 const n50 = await cardCount();
 console.log(`discount 50%+: ${n50} cards`);
-if (n50 !== 26) fail(`50%+ filter gave ${n50} cards (expected 26)`);
+if (n50 !== 41) fail(`50%+ filter gave ${n50} cards (expected 41)`);
 await page.selectOption("#min-discount", "0");
 
-// 7. Sort price low-to-high: first card is the cheapest ($9).
+// 7. Sort price low-to-high: first card is the cheapest ($5).
 await page.selectOption("#sort", "price-asc");
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 5000 });
 const firstPrice = await page.locator(".card .price").first().innerText();
-if (firstPrice !== "$9") fail(`price-asc first card is ${firstPrice} (expected $9)`);
-console.log("sort price-asc: first card $9 OK");
+if (firstPrice !== "$5") fail(`price-asc first card is ${firstPrice} (expected $5)`);
+console.log("sort price-asc: first card $5 OK");
 
 // 8. Sort by saving: first card is the biggest saving ($1,700).
 await page.selectOption("#sort", "saving");

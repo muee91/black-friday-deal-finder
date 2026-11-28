@@ -78,7 +78,7 @@ await shoot({
   },
 });
 
-// 2. The full list, 100 deals sorted by biggest discount.
+// 2. The full list, 114 deals sorted by biggest discount.
 await shoot({ file: "2-full.jpg", path: "#/", width: 1280, height: 800 });
 
 // 3. Deal detail with the cross-store comparison, scrolled to the card so

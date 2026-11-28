@@ -21,11 +21,15 @@ function checkedLine(deal) {
   const date = new Date(deal.checked).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
-    year: "numeric",
+    timeZone: "UTC",
+  });
+  const time = new Date(deal.checked).toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
     timeZone: "UTC",
   });
   const shortSource = deal.source.split(",")[0];
-  return `Checked ${date} &middot; via ${escapeHtml(shortSource)}`;
+  return `Checked ${date}, ${time} UTC &middot; via ${escapeHtml(shortSource)}`;
 }
 
 function verdictBadge(deal) {
@@ -58,7 +62,7 @@ export function statStrip(deals) {
     [crossTitles, "cross-store compares", ""],
     [`${maxCut}%`, "biggest cut", "amber"],
     [money(Math.round(totalSaving)), "total savings", ""],
-    [lastLabel, "last checked 2026", ""],
+    [lastLabel, "last checked", ""],
   ];
   return stats
     .map(

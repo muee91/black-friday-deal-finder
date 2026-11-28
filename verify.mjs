@@ -54,11 +54,11 @@ const statText = () => page.locator("#stats").textContent();
 await page.goto(base + "#/", { waitUntil: "networkidle" });
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 10000 });
 
-// 1. All 100 deals render; stat strip has 6 stats.
-if ((await cardCount()) !== 100) fail(`expected 100 cards, got ${await cardCount()}`);
+// 1. All 114 deals render; stat strip has 6 stats.
+if ((await cardCount()) !== 114) fail(`expected 114 cards, got ${await cardCount()}`);
 if ((await page.locator(".stat").count()) !== 6) fail("stat strip should have 6 stats");
 const strip = await page.locator("#stat-strip").innerText();
-for (const want of ["100", "12", "15", "82%", "$17,797", "Nov 28"]) {
+for (const want of ["114", "13", "15", "82%", "$19,000", "Nov 28"]) {
   if (!strip.includes(want)) fail(`stat strip missing ${want}`);
 }
 
@@ -108,7 +108,7 @@ await page.selectOption("#min-discount", "50");
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 5000 });
 const n50 = await cardCount();
 console.log(`discount 50%+: ${n50} cards`);
-if (n50 !== 41) fail(`50%+ filter gave ${n50} cards (expected 41)`);
+if (n50 !== 48) fail(`50%+ filter gave ${n50} cards (expected 48)`);
 await page.selectOption("#min-discount", "0");
 
 // 7. Sort price low-to-high: first card is the cheapest ($5).

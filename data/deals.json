@@ -1,10 +1,10 @@
 // Deal Lantern — checked deals for Black Friday 2026.
-// Every price below was read by the agent on 2026-11-28 (UTC ~13:00–13:25) from a deals
+// Every price below was read by the agent on 2026-11-28 (UTC ~13:00–13:50) from a deals
 // source that names the store (see "source" on each deal), or from the store page
 // itself via a live-checked roundup. No price, store, product or link is invented.
 // checkedAt is when THIS agent verified the deal; source names where the price
 // was read and when that source checked it.
-export const CHECKED_AT = "2026-11-28T13:22:06Z";
+export const CHECKED_AT = "2026-11-28T13:50:00Z";
 
 export const deals = [
   {
@@ -51,7 +51,7 @@ export const deals = [
     price: 149.99,
     was: 249.99,
     url: "https://www.target.com/s?searchTerm=Apple+AirPods+Pro+3",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "The Shortcut, Black Friday deals — prices checked Fri Nov 27, 2026",
     verdict: "new-low",
     evidence: "Lowest price ever; Target's Apple deals match or beat other stores.",
@@ -191,7 +191,7 @@ export const deals = [
     price: 999,
     was: 1299,
     url: "https://www.amazon.com/s?k=Apple+MacBook+Air+M5+13-inch+512GB",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "9to5Toys, Amazon Black Friday main event — Nov 27, 2026",
     verdict: "routine",
     evidence: "$300 off the new M5 Air — it sat at $1,049 all week, then dropped to $999 on Thanksgiving; the M4 is $749 at Best Buy, a better buy."
@@ -244,7 +244,7 @@ export const deals = [
     price: 1399.99,
     was: 2699.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=LG+65+C6+OLED",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "The Shortcut, Black Friday deals — prices checked Fri Nov 27, 2026",
     verdict: "strong",
     evidence: "$1,300 off; The Shortcut's headline Best Buy TV pick.",
@@ -258,7 +258,7 @@ export const deals = [
     price: 797.99,
     was: 1497.99,
     url: "https://www.amazon.com/s?k=Hisense+65+U7+Mini-LED",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "Product Bible, Amazon Black Friday deals — prices checked Nov 19, 2026",
     verdict: "new-low",
     evidence: "Lowest Amazon price on this TV; $700 off.",
@@ -272,7 +272,7 @@ export const deals = [
     price: 599.99,
     was: 1999.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=TCL+55+QM8+Mini+LED",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "YouTube, 23 Black Friday Deals Checked LIVE — price read off the Best Buy page, Nov 27, 2026",
     verdict: "strong",
     evidence: "70% off — the deepest TV cut in the live-checked list."
@@ -528,7 +528,7 @@ export const deals = [
     price: 799.99,
     was: 2499.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=Hisense+98+QD5",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "The Shortcut, Black Friday deals — prices checked Fri Nov 27, 2026",
     verdict: "strong",
     evidence: "$1,700 off a 98-inch set; The Shortcut's headline Best Buy doorbuster."
@@ -541,7 +541,7 @@ export const deals = [
     price: 799.99,
     was: 1099,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=Apple+iPhone+Air",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "The Shortcut, Black Friday deals — prices checked Fri Nov 27, 2026",
     verdict: "routine",
     evidence: "$300 off Apple's thinnest iPhone."
@@ -554,7 +554,7 @@ export const deals = [
     price: 949.99,
     was: 1399.99,
     url: "https://www.amazon.com/s?k=Samsung+Galaxy+S26+Ultra+256GB",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "The Shortcut, Black Friday deals — prices checked Fri Nov 27, 2026",
     verdict: "strong",
     evidence: "$450 off Samsung's flagship phone."
@@ -916,10 +916,10 @@ export const deals = [
     price: 649.99,
     was: 799,
     url: "https://www.amazon.com/s?k=Apple+Watch+Ultra+4",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "9to5Toys, Amazon Black Friday main event — Nov 27, 2026",
     verdict: "new-low",
-    evidence: "New all-time low per 9to5Toys."
+    evidence: "New all-time low per 9to5Toys — $649.99 on select Natural titanium styles; other bands $699 and up."
   },
   {
     id: "ipad-mini-bestbuy",
@@ -968,7 +968,7 @@ export const deals = [
     price: 749,
     was: 999.99,
     url: "https://www.bestbuy.com/site/searchpage.jsp?st=Apple+MacBook+Air+M4+13",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "TradingView / Benzinga, Black Friday 2026 tech deals — Nov 27, 2026",
     verdict: "routine",
     evidence: "$250 off last year's Air — a better buy than the M5 at $999."
@@ -981,7 +981,7 @@ export const deals = [
     price: 649.99,
     was: 749,
     url: "https://www.target.com/s?searchTerm=Apple+iPad+Air+M4+11+128GB",
-    checked: "2026-11-28T13:22:06Z",
+    checked: "2026-11-28T13:50:00Z",
     source: "MacPrices, Target's Black Friday sale — Nov 22, 2026",
     verdict: "routine",
     evidence: "$100 off the M4 iPad Air at Target."
@@ -1349,6 +1349,188 @@ export const deals = [
     source: "Passionate Penny Pincher, Walmart Black Friday sales — Nov 28, 2026",
     verdict: "strong",
     evidence: "82% off the 26-piece food storage set."
+  },
+  {
+    id: "lego-friends-panda-walmart",
+    title: "LEGO Friends Panda Sanctuary Animal Care Playset",
+    store: "Walmart",
+    category: "Toys",
+    price: 15,
+    was: 29.99,
+    url: "https://www.walmart.com/search?q=LEGO+Friends+Panda+Sanctuary",
+    checked: "2026-11-28T13:50:00Z",
+    source: "Smart Spending Resources, Walmart Black Friday sale — Nov 24, 2026",
+    verdict: "strong",
+    evidence: "Half price on the panda sanctuary set."
+  },
+  {
+    id: "hot-wheels-mutant-takedown-walmart",
+    title: "Hot Wheels Monster Trucks Mutant Monster Takedown Playset",
+    store: "Walmart",
+    category: "Toys",
+    price: 19.99,
+    was: 49.99,
+    url: "https://www.walmart.com/search?q=Hot+Wheels+Monster+Trucks+Mutant+Monster+Takedown",
+    checked: "2026-11-28T13:50:00Z",
+    source: "Smart Spending Resources, Walmart Black Friday sale — Nov 24, 2026",
+    verdict: "strong",
+    evidence: "60% off the slime-and-truck playset."
+  },
+  {
+    id: "monster-jam-4pack-walmart",
+    title: "Monster Jam 1:64 Truck Collection 4-Pack",
+    store: "Walmart",
+    category: "Toys",
+    price: 15,
+    was: 60,
+    url: "https://www.walmart.com/search?q=Monster+Jam+Truck+Collection+4-Pack",
+    checked: "2026-11-28T13:50:00Z",
+    source: "The Freebie Guy, Walmart Black Friday toy deals — Nov 25, 2026",
+    verdict: "strong",
+    evidence: "75% off the four-truck set — the deepest toy cut on the board."
+  },
+  {
+    id: "hot-wheels-cyclone-walmart",
+    title: "Hot Wheels Action Loop Cyclone Challenge Track Set",
+    store: "Walmart",
+    category: "Toys",
+    price: 20,
+    was: 39.99,
+    url: "https://www.walmart.com/search?q=Hot+Wheels+Action+Loop+Cyclone+Challenge",
+    checked: "2026-11-28T13:50:00Z",
+    source: "Walmart, Black Friday toy deals — price read off the Walmart page, Nov 27, 2026",
+    verdict: "strong",
+    evidence: "Half price on the Walmart-exclusive track set."
+  },
+  {
+    id: "barbie-baby-doctor-walmart",
+    title: "Barbie Careers Baby Doctor Playset",
+    store: "Walmart",
+    category: "Toys",
+    price: 10,
+    was: 21.59,
+    url: "https://www.walmart.com/search?q=Barbie+Careers+Baby+Doctor+Playset",
+    checked: "2026-11-28T13:50:00Z",
+    source: "Smart Spending Resources, Walmart Black Friday sale — Nov 24, 2026",
+    verdict: "strong",
+    evidence: "54% off the baby doctor set with exam table."
+  },
+  {
+    id: "lego-botanicals-daisies-walmart",
+    title: "LEGO Botanicals Daisies Building Set",
+    store: "Walmart",
+    category: "Toys",
+    price: 9.89,
+    was: 14.99,
+    url: "https://www.walmart.com/search?q=LEGO+Botanicals+Daisies",
+    checked: "2026-11-28T13:50:00Z",
+    source: "Smart Spending Resources, Walmart Black Friday sale — Nov 24, 2026",
+    verdict: "strong",
+    evidence: "34% off the daisies set for ages 9+."
+  },
+  {
+    id: "toniebox-2-pokemon-target",
+    title: "tonies Pokemon Toniebox 2 Starter Set",
+    store: "Target",
+    category: "Toys",
+    price: 99.99,
+    was: 149.99,
+    url: "https://www.target.com/s?searchTerm=tonies+Pokemon+Toniebox+2",
+    checked: "2026-11-28T13:50:00Z",
+    source: "USA Today, Target Black Friday live updates — Nov 27, 2026",
+    verdict: "new-low",
+    evidence: "Krazy Coupon Lady calls the $99.99 Toniebox 2 starter set its lowest price; the Pokemon set is the same box plus a Pikachu Tonie."
+  },
+  {
+    id: "target-toy-checklane-target",
+    title: "Target Toy Checklane",
+    store: "Target",
+    category: "Toys",
+    price: 99.99,
+    was: 149.99,
+    url: "https://www.target.com/s?searchTerm=Target+Toy+Checklane",
+    checked: "2026-11-28T13:50:00Z",
+    source: "USA Today, Target Black Friday live updates — Nov 27, 2026",
+    verdict: "strong",
+    evidence: "33% off the pretend-play checkout set with working scanner."
+  },
+  {
+    id: "nex-playground-dude-perfect-target",
+    title: "Nex Playground Dude Perfect Hat Bundle",
+    store: "Target",
+    category: "Gaming",
+    price: 209.99,
+    was: 309.99,
+    url: "https://www.target.com/s?searchTerm=Nex+Playground+Dude+Perfect",
+    checked: "2026-11-28T13:50:00Z",
+    source: "USA Today, Target Black Friday live updates — Nov 27, 2026",
+    verdict: "strong",
+    evidence: "$100 off the motion-gaming bundle with console, game and hat."
+  },
+  {
+    id: "roborock-qrevo-2-pro-target",
+    title: "Roborock Qrevo 2 Pro Robot Vacuum & Mop",
+    store: "Target",
+    category: "Home",
+    price: 499.99,
+    was: 899.99,
+    url: "https://www.target.com/s?searchTerm=Roborock+Qrevo+2+Pro",
+    checked: "2026-11-28T13:50:00Z",
+    source: "The Krazy Coupon Lady, Target Black Friday deals — Nov 19, 2026",
+    verdict: "strong",
+    evidence: "$400 off the robot vacuum and mop."
+  },
+  {
+    id: "shark-hydrovac-walmart",
+    title: "Shark HydroVac MessMaster 3-in-1 Cordless Vacuum & Mop",
+    store: "Walmart",
+    category: "Home",
+    price: 129,
+    was: 299,
+    url: "https://www.walmart.com/search?q=Shark+HydroVac+MessMaster+3-in-1",
+    checked: "2026-11-28T13:50:00Z",
+    source: "TopSave, Black Friday 2026 deals — Nov 27, 2026",
+    verdict: "strong",
+    evidence: "57% off the cordless vacuum and mop; TopSave's Walmart pick."
+  },
+  {
+    id: "blackstone-griddle-28-walmart",
+    title: "Blackstone 28-inch Original Griddle with Hard Cover",
+    store: "Walmart",
+    category: "Home",
+    price: 150,
+    was: 224,
+    url: "https://www.walmart.com/search?q=Blackstone+28-inch+Griddle+Hard+Cover",
+    checked: "2026-11-28T13:50:00Z",
+    source: "Passionate Penny Pincher, Walmart Black Friday sales — Nov 27, 2026",
+    verdict: "strong",
+    evidence: "33% off the 2-burner griddle with hard cover."
+  },
+  {
+    id: "ninja-slushi-96oz-walmart",
+    title: "Ninja SLUSHi 96oz Frozen Drink Maker",
+    store: "Walmart",
+    category: "Kitchen",
+    price: 169,
+    was: 319,
+    url: "https://www.walmart.com/search?q=Ninja+SLUSHi+96oz",
+    checked: "2026-11-28T13:50:00Z",
+    source: "Passionate Penny Pincher, Walmart Black Friday sales — Nov 27, 2026",
+    verdict: "strong",
+    evidence: "47% off the 96oz frozen drink maker."
+  },
+  {
+    id: "carote-cookware-24pc-walmart",
+    title: "CAROTE 24-Piece Detachable Cookware Set",
+    store: "Walmart",
+    category: "Kitchen",
+    price: 77,
+    was: 160,
+    url: "https://www.walmart.com/search?q=CAROTE+24-Piece+Detachable+Cookware+Set",
+    checked: "2026-11-28T13:50:00Z",
+    source: "The Freebie Guy, Walmart Black Friday Round 2 deals — Nov 27, 2026",
+    verdict: "strong",
+    evidence: "52% off the detachable-handle cookware set."
   }
 ];
 

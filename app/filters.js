@@ -2,7 +2,16 @@
 // so the list view and the counts always agree.
 
 export function discountOf(deal) {
+  // Displayed discount, rounded to a whole percent — the badge on every
+  // card uses this, so a $35/$69.99 deal still shows "-50%".
   return Math.round((1 - deal.price / deal.was) * 100);
+}
+
+export function exactDiscountOf(deal) {
+  // Unrounded discount, for the min-discount filter only. Six deals sit
+  // at 49.97–49.99% and round up to "-50%" on the badge, but they are not
+  // 50% off — the "50% off or more" filter must not include them.
+  return (1 - deal.price / deal.was) * 100;
 }
 
 export function savingOf(deal) {
@@ -17,7 +26,7 @@ export function applyFilters(deals, state) {
     if (state.category && deal.category !== state.category) return false;
     if (state.store && deal.store !== state.store) return false;
     if (state.verdict && deal.verdict !== state.verdict) return false;
-    if (discountOf(deal) < (state.minDiscount || 0)) return false;
+    if (exactDiscountOf(deal) < (state.minDiscount || 0)) return false;
     if (query) {
       const haystack = `${deal.title} ${deal.store} ${deal.category}`.toLowerCase();
       if (!haystack.includes(query)) return false;

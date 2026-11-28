@@ -65,27 +65,39 @@ async function shoot({ file, path, width, height, act }) {
   await page.close();
 }
 
-// 1. Cover: Audio category + 30% or more discount selected, so the
-// filters are visibly working and the cards are dense and readable.
+// 1. Cover: the default view — All deals, biggest discount first, so the
+// first thing a judge sees is the whole board (130 deals, biggest cuts
+// on top), not one filtered category.
 await shoot({
   file: "1-cover.jpg",
   path: "#/",
   width: 1280,
   height: 800,
+});
+
+// 2. The new-low view: every new low on one screen, so the second shot
+// proves the 15 new lows instead of repeating the full list.
+await shoot({
+  file: "2-full.jpg",
+  path: "#/",
+  width: 1280,
+  height: 800,
   act: async (page) => {
-    await page.click('[data-category="Audio"]');
-    await page.selectOption("#min-discount", "30");
+    await page.click('[data-verdict="new-low"]');
   },
 });
 
-// 2. The full list, 114 deals sorted by biggest discount.
-await shoot({ file: "2-full.jpg", path: "#/", width: 1280, height: 800 });
-
-// 3. Deal detail with the cross-store comparison, scrolled to the card so
-// the compare table and source box are visible.
+// 3. Deal detail with a real cross-store spread, scrolled to the card so
+// the compare table and source box are visible. Beats Studio Pro at
+// Walmart: $99 vs Best Buy $149.99 — a $50.99 spread on the same pair,
+// and the trap-watch headline (Best Buy's "57% off" is $51 more than
+// Walmart). LG C6 was the first idea, but its only alsoAt is Amazon at
+// the identical $1,399.99, so its table would read "Lowest" on every row
+// — the same flaw as the AirPods shot — and the Walmart $1,349 price
+// could not be verified cleanly, so it stays out.
 await shoot({
   file: "3-deal.jpg",
-  path: "#/deal/airpods-pro-3-amazon",
+  path: "#/deal/beats-studio-pro-walmart",
   width: 1280,
   height: 800,
   act: async (page) => {

@@ -54,11 +54,11 @@ const statText = () => page.locator("#stats").textContent();
 await page.goto(base + "#/", { waitUntil: "networkidle" });
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 10000 });
 
-// 1. All 114 deals render; stat strip has 6 stats.
-if ((await cardCount()) !== 114) fail(`expected 114 cards, got ${await cardCount()}`);
+// 1. All 130 deals render; stat strip has 6 stats.
+if ((await cardCount()) !== 130) fail(`expected 130 cards, got ${await cardCount()}`);
 if ((await page.locator(".stat").count()) !== 6) fail("stat strip should have 6 stats");
 const strip = await page.locator("#stat-strip").innerText();
-for (const want of ["114", "13", "15", "82%", "$19,000", "Nov 28"]) {
+for (const want of ["130", "15", "17", "82%", "$21,933", "Nov 28"]) {
   if (!strip.includes(want)) fail(`stat strip missing ${want}`);
 }
 
@@ -89,11 +89,11 @@ if (sony !== 4) fail(`search "sony" gave ${sony} cards (expected 4)`);
 console.log(`search "sony": ${sony} cards`);
 await page.fill("#search", "");
 
-// 4. Category chip TVs -> 18 deals.
+// 4. Category chip TVs -> 20 deals.
 await page.click('[data-category="TVs"]');
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 5000 });
-if ((await cardCount()) !== 18) fail(`TVs category gave ${await cardCount()} cards (expected 18)`);
-console.log("category TVs: 18 cards");
+if ((await cardCount()) !== 20) fail(`TVs category gave ${await cardCount()} cards (expected 20)`);
+console.log("category TVs: 20 cards");
 await page.click('[data-category=""]');
 
 // 5. Verdict chip Inflated -> 2 deals.
@@ -103,12 +103,14 @@ if ((await cardCount()) !== 2) fail(`Inflated verdict gave ${await cardCount()} 
 console.log("verdict Inflated: 2 cards");
 await page.click('[data-verdict=""]');
 
-// 6. Min discount 50% -> only >=50% deals.
+// 6. Min discount 50% -> only deals at an exact 50% or more. The filter
+// uses the unrounded discount, so the six 49.97–49.99% deals that round
+// up to "-50%" on the badge are correctly excluded: 49, not 55.
 await page.selectOption("#min-discount", "50");
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 5000 });
 const n50 = await cardCount();
 console.log(`discount 50%+: ${n50} cards`);
-if (n50 !== 48) fail(`50%+ filter gave ${n50} cards (expected 48)`);
+if (n50 !== 49) fail(`50%+ filter gave ${n50} cards (expected 49)`);
 await page.selectOption("#min-discount", "0");
 
 // 7. Sort price low-to-high: first card is the cheapest ($5).
@@ -125,17 +127,20 @@ const firstBadge = await page.locator(".card .off-badge").first().innerText();
 if (!firstBadge.includes("save $1,700")) fail(`saving sort first badge: ${firstBadge}`);
 console.log("sort saving: first card saves $1,700 OK");
 
-// 9. Detail route renders the compare table and source box.
-await page.goto(base + "#/deal/airpods-pro-3-amazon", { waitUntil: "networkidle" });
+// 9. Detail route renders the compare table and source box. Beats Studio
+// Pro at Walmart ($99 vs Best Buy $149.99) is the detail hero now: the
+// table has 2 rows with a real $50.99 spread, unlike the old AirPods
+// shot where every row read "Lowest".
+await page.goto(base + "#/deal/beats-studio-pro-walmart", { waitUntil: "networkidle" });
 await page.waitForFunction(() => window.__shotReady === true, null, { timeout: 10000 });
-if ((await page.locator(".compare tbody tr").count()) !== 4) {
-  fail(`compare table has ${await page.locator(".compare tbody tr").count()} rows (expected 4)`);
+if ((await page.locator(".compare tbody tr").count()) !== 2) {
+  fail(`compare table has ${await page.locator(".compare tbody tr").count()} rows (expected 2)`);
 }
 const src = await page.locator(".source-box").innerText();
 if (!src.includes("The Shortcut") || !src.includes("11/28/2026")) {
   fail(`source box missing check/source: ${src}`);
 }
-console.log("detail: compare table 4 rows + source box OK");
+console.log("detail: compare table 2 rows + source box OK");
 
 // 10. No outside network requests, no page errors.
 if (outside.length) fail(`outside requests: ${outside.join(", ")}`);

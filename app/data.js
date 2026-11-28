@@ -1,10 +1,10 @@
 // Deal Lantern — checked deals for Black Friday 2026.
-// Every price below was read by the agent on 2026-11-28 (UTC ~13:00–13:50) from a deals
+// Every price below was read by the agent on 2026-11-28 (UTC ~13:00–16:30) from a deals
 // source that names the store (see "source" on each deal), or from the store page
 // itself via a live-checked roundup. No price, store, product or link is invented.
 // checkedAt is when THIS agent verified the deal; source names where the price
 // was read and when that source checked it.
-export const CHECKED_AT = "2026-11-28T13:50:00Z";
+export const CHECKED_AT = "2026-11-28T16:30:00Z";
 
 export const deals = [
   {
@@ -492,7 +492,11 @@ export const deals = [
     checked: "2026-11-28T13:00:00Z",
     source: "YouTube, 23 Black Friday Deals Checked LIVE — price read off the Walmart page, Nov 27, 2026",
     verdict: "strong",
-    evidence: "Half price on a Technic set."
+    evidence: "Half price on a Technic set.",
+    alsoAt: [
+      { store: "Amazon", price: 24.99 },
+      { store: "Target", price: 24.99 }
+    ]
   },
   {
     id: "lego-cantina-target",
@@ -1374,7 +1378,8 @@ export const deals = [
     checked: "2026-11-28T13:50:00Z",
     source: "Smart Spending Resources, Walmart Black Friday sale — Nov 24, 2026",
     verdict: "strong",
-    evidence: "60% off the slime-and-truck playset."
+    evidence: "60% off the slime-and-truck playset.",
+    alsoAt: [{ store: "Target", price: 48.99 }]
   },
   {
     id: "monster-jam-4pack-walmart",
@@ -1531,6 +1536,214 @@ export const deals = [
     source: "The Freebie Guy, Walmart Black Friday Round 2 deals — Nov 27, 2026",
     verdict: "strong",
     evidence: "52% off the detachable-handle cookware set."
+  },
+  {
+    id: "levis-501-dark-amazon",
+    title: "Levi's 501 Original Fit Jeans, dark rinse",
+    store: "Amazon",
+    category: "Fashion",
+    price: 38.67,
+    was: 84.95,
+    url: "https://www.amazon.com/s?k=Levi%27s+501+Original+Fit+Jeans",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "54% off the original 501 in a dark rinse; Primer checked it against its own earlier price."
+  },
+  {
+    id: "madewell-polo-amazon",
+    title: "Madewell Sum Stitch Single Button Polo",
+    store: "Amazon",
+    category: "Fashion",
+    price: 57.6,
+    was: 128,
+    url: "https://www.amazon.com/s?k=Madewell+Sum+Stitch+Single+Button+Polo",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "55% off the stretch-knit polo in vintage ivory."
+  },
+  {
+    id: "clarks-bushacre-amazon",
+    title: "Clarks Bushacre 2 Chukka Boot",
+    store: "Amazon",
+    category: "Fashion",
+    price: 51.6,
+    was: 110,
+    url: "https://www.amazon.com/s?k=Clarks+Bushacre+2+Chukka+Boot",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "53% off the suede chukka on a rain-ready rubber sole."
+  },
+  {
+    id: "dockers-khakis-amazon",
+    title: "Dockers Workday Smart 360 Flex Khakis",
+    store: "Amazon",
+    category: "Fashion",
+    price: 36,
+    was: 80,
+    url: "https://www.amazon.com/s?k=Dockers+Workday+Smart+360+Flex+Khakis",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "55% off the stretch casual chino."
+  },
+  {
+    id: "levis-sweater-amazon",
+    title: "Levi's Laurel Crewneck Sweater",
+    store: "Amazon",
+    category: "Fashion",
+    price: 34.98,
+    was: 59.99,
+    url: "https://www.amazon.com/s?k=Levi%27s+Laurel+Crewneck+Sweater",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "42% off the cable-knit crewneck with stripes."
+  },
+  {
+    id: "dyson-airwrap-amazon",
+    title: "Dyson Airwrap i.d. Multi-Styler and Dryer",
+    store: "Amazon",
+    category: "Beauty",
+    price: 499,
+    was: 649.99,
+    url: "https://www.amazon.com/s?k=Dyson+Airwrap+i.d.+Multi-Styler",
+    checked: "2026-11-28T16:30:00Z",
+    source: "CNN Underscored, Black Friday beauty deals — Nov 28, 2026",
+    verdict: "new-low",
+    evidence: "Lowest price CNN Underscored has seen on the Airwrap i.d.; $150 off, also $499 at Sephora and Nordstrom."
+  },
+  {
+    id: "sonicare-5950-amazon",
+    title: "Philips Sonicare 5950 Electric Toothbrush",
+    store: "Amazon",
+    category: "Beauty",
+    price: 59.96,
+    was: 109.99,
+    url: "https://www.amazon.com/s?k=Philips+Sonicare+5950+Electric+Toothbrush",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "45% off the Sonicare that flags when you scrub too hard; 3 weeks per charge, travel case included."
+  },
+  {
+    id: "conair-steamer-amazon",
+    title: "Conair Turbo ExtremeSteam Garment Steamer",
+    store: "Amazon",
+    category: "Beauty",
+    price: 46.49,
+    was: 72.99,
+    url: "https://www.amazon.com/s?k=Conair+Turbo+ExtremeSteam+Garment+Steamer",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "36% off the handheld steamer; Primer's grooming pick."
+  },
+  {
+    id: "samsung-soundbar-amazon",
+    title: "Samsung HW-B400F Soundbar",
+    store: "Amazon",
+    category: "Audio",
+    price: 69.99,
+    was: 139.99,
+    url: "https://www.amazon.com/s?k=Samsung+HW-B400F+Soundbar",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "new-low",
+    evidence: "Half price and the lowest Primer has ever seen it; a compact 2.0-channel bar with a built-in subwoofer."
+  },
+  {
+    id: "vitamix-5200-amazon",
+    title: "Vitamix 5200 Blender",
+    store: "Amazon",
+    category: "Kitchen",
+    price: 299.95,
+    was: 499.95,
+    url: "https://www.amazon.com/s?k=Vitamix+5200+Blender",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "40% off the classic 2-horsepower Vitamix; Primer calls it the lowest price of the year."
+  },
+  {
+    id: "breville-barista-amazon",
+    title: "Breville Barista Express Espresso Machine",
+    store: "Amazon",
+    category: "Kitchen",
+    price: 494.95,
+    was: 699.95,
+    url: "https://www.amazon.com/s?k=Breville+Barista+Express+Espresso+Machine",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "29% off the grinder-built-in espresso machine with PID control and a real steam wand."
+  },
+  {
+    id: "samsonite-omni-amazon",
+    title: "Samsonite Omni 2 Hardside 2-Piece Luggage Set",
+    store: "Amazon",
+    category: "Outdoors",
+    price: 149,
+    was: 360,
+    url: "https://www.amazon.com/s?k=Samsonite+Omni+2+Hardside+Luggage+Set",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "59% off the carry-on plus medium checked bag, both on spinner wheels with a TSA lock; lowest price of the year."
+  },
+  {
+    id: "catan-amazon",
+    title: "CATAN Board Game, 6th Edition",
+    store: "Amazon",
+    category: "Gaming",
+    price: 24.98,
+    was: 49.99,
+    url: "https://www.amazon.com/s?k=CATAN+Board+Game+6th+Edition",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Primer Magazine, Black Friday deals that are actually worth buying — Nov 28, 2026",
+    verdict: "strong",
+    evidence: "Half price on the house game; the longest road, the robber, the sheep nobody wants."
+  },
+  {
+    id: "samsung-s90h-65-bestbuy",
+    title: "Samsung 65-inch S90H OLED TV",
+    store: "Best Buy",
+    category: "TVs",
+    price: 1399.99,
+    was: 2699.99,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=Samsung+S90H+65+OLED",
+    checked: "2026-11-28T16:30:00Z",
+    source: "AppleInsider, Black Friday OLED TV deals — Nov 21, 2026; Best Buy page, Nov 28, 2026",
+    verdict: "strong",
+    evidence: "$1,300 off the glare-free 2026 OLED; the same $1,399.99 at Amazon. Not a new low — it matched this price earlier in November."
+  },
+  {
+    id: "lg-c6-55-bestbuy",
+    title: "LG 55-inch C6 OLED TV",
+    store: "Best Buy",
+    category: "TVs",
+    price: 999.99,
+    was: 1199.99,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=LG+C6+55+OLED",
+    checked: "2026-11-28T16:30:00Z",
+    source: "ShopHighSpeed, LG Black Friday 2026 — checked Nov 27, 2026",
+    verdict: "routine",
+    evidence: "Down from $1,199.99 on Nov 23, matching the late-October low; only 17% off, but a second $600+ OLED anchor."
+  },
+  {
+    id: "macbook-pro-m5-pro-amazon",
+    title: "Apple MacBook Pro 14-inch, M5 Pro, 24GB / 1TB",
+    store: "Amazon",
+    category: "Laptops & tablets",
+    price: 2249,
+    was: 2499,
+    url: "https://www.amazon.com/s?k=MacBook+Pro+14-inch+M5+Pro+24GB+1TB",
+    checked: "2026-11-28T16:30:00Z",
+    source: "Macworld, Best Black Friday Mac deals — prices checked Nov 26, 2026",
+    verdict: "routine",
+    evidence: "$250 off the 14-inch M5 Pro at Amazon; only 10% off, but the biggest laptop on the board."
   }
 ];
 

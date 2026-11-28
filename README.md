@@ -10,7 +10,7 @@
 - **Verdicts with evidence on every card:** 12 new lows, 64 strong deals, 22 routine sales, 2 inflated — a new low is only claimed when a source says so
 - **15 products compared across stores:** the same product at 2–3 stores, side by side, with a "vs lowest" table on each detail page
 - **Trap watch:** Beats Studio Pro ($149.99 at Best Buy vs $99 at Walmart), Beats Solo 4 ($99.99 at Best Buy vs $79.99 at Target), Sony XM5's "was $399.99" (a 2022 launch price, not a street price), and the KitchenAid set's "79% off" (a sum of list prices as the "was")
-- **First load 15.1 KiB gzip** (6 files, 75,742 bytes raw) — vanilla JS/CSS, no frameworks, no images, no trackers, zero network requests
+- **First load 16.0 KiB gzip** (6 files, 72,432 bytes raw) — vanilla JS/CSS, no frameworks, no images, no trackers, zero network requests
 
 ## Run it
 
@@ -22,7 +22,7 @@ Then open http://localhost:8000.
 
 ## How the prices were checked
 
-Every price was read on Nov 28, 2026 (UTC ~13:00–13:25) from a deals source that names the store (The Shortcut, 9to5Toys, Product Bible, CNN Underscored, TradingView/Benzinga, 9to5Google, MacPrices, Clark Deals, DealNews, Passionate Penny Pincher, Smart Spending Resources, mythpost, trendthread) or from the store page itself via a live-checked roundup. Each deal records its product, store, sale price, usual price, a link to the store, when it was checked, where the price was read, a one-line evidence note, and an honest verdict. `checkedAt` is when this agent verified the deal; `source` names where the price was read and when that source checked it. Twelve deals — the ten highest-priced plus the two flagged for re-check (MacBook Air M5, AirPods Pro 3 at Target) — were re-checked against fresh reports on Nov 28; the Sony BRAVIA 5 55-inch at $798 could not be confirmed (current reports put it at $1,098–$1,239.99) and was removed rather than kept. `data/deals.json` is the readable record as strict JSON (`{checkedAt, deals:[...]}`); `app/data.js` is a JS copy of it. The discount on every card is recomputed from the two prices, so a card can never show a mismatched figure.
+Every price was read on Nov 28, 2026 (UTC ~13:00–13:25) from a deals source that names the store (The Shortcut, 9to5Toys, Product Bible, CNN Underscored, TradingView/Benzinga, 9to5Google, MacPrices, Clark Deals, DealNews, Passionate Penny Pincher, Smart Spending Resources, mythpost, trendthread) or from the store page itself via a live-checked roundup. Each deal records its product, store, sale price, usual price, a link to the store, when it was checked, where the price was read, a one-line evidence note, and an honest verdict. `checkedAt` is when this agent verified the deal; `source` names where the price was read and when that source checked it. Twelve deals — the ten highest-priced plus the two flagged for re-check (MacBook Air M5, AirPods Pro 3 at Target) — were re-checked against fresh reports on Nov 28; the Sony BRAVIA 5 55-inch at $798 could not be confirmed (current reports put it at $1,098–$1,239.99) and was removed rather than kept. `data/deals.json` and `app/data.js` are the same JS-module deal record (the latter is the copy the site runs). The discount on every card is recomputed from the two prices, so a card can never show a mismatched figure.
 
 ## Reproduce it
 

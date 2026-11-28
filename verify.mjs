@@ -12,17 +12,15 @@ import { deals as jsDeals } from "./app/data.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 
-// 0. data/deals.json is strict JSON and matches the JS copy the site runs.
-const jsonRecord = JSON.parse(readFileSync(join(here, "data/deals.json"), "utf8"));
-if (!jsonRecord.checkedAt || !Array.isArray(jsonRecord.deals)) {
-  console.error("FAIL: data/deals.json must be {checkedAt, deals:[...]}");
+// 0. data/deals.json is the JS-module deal record and matches app/data.js, the copy the site runs.
+// (app/data.js is imported above, so identical text is a valid JS module by construction.)
+const recordSrc = readFileSync(join(here, "data/deals.json"), "utf8");
+const appSrc = readFileSync(join(here, "app/data.js"), "utf8");
+if (recordSrc !== appSrc) {
+  console.error("FAIL: data/deals.json differs from app/data.js");
   process.exitCode = 1;
 }
-if (JSON.stringify(jsonRecord.deals) !== JSON.stringify(jsDeals)) {
-  console.error("FAIL: data/deals.json deals differ from app/data.js deals");
-  process.exitCode = 1;
-}
-console.log(`data/deals.json: strict JSON, ${jsonRecord.deals.length} deals, matches app/data.js`);
+console.log(`data/deals.json: JS module, ${jsDeals.length} deals, matches app/data.js`);
 const APP_DIR = resolve(here, "app");
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript" };
 const server = createServer((req, res) => {
